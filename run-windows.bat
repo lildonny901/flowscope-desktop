@@ -1,0 +1,18 @@
+@echo off
+rem FlowScope Desktop for Windows: installs for the current user on first run, then starts the app.
+setlocal
+set "APPDIR=%LOCALAPPDATA%\FlowScope-Desktop"
+if exist "%APPDIR%\venv\Scripts\pythonw.exe" if exist "%APPDIR%\app\flowscope_desktop" goto start
+echo First run: installing FlowScope Desktop for %USERNAME% (no administrator rights needed)...
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0Install-FlowScope.ps1"
+if errorlevel 1 (
+  echo.
+  echo Install failed. See the message above.
+  pause
+  exit /b 1
+)
+:start
+pushd "%APPDIR%\app"
+start "" "%APPDIR%\venv\Scripts\pythonw.exe" -m flowscope_desktop %*
+popd
+endlocal

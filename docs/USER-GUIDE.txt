@@ -1,14 +1,17 @@
-FlowScope Desktop 1.0.0
+FlowScope Desktop 1.4.0
 =======================
 
 A native desktop app (Qt / PySide6) for your FlowScope network analyzer server. It does not use a web
 browser. It reads the FlowScope HTTPS API over your tailnet and shows:
 
   Monitor         Overview, Device Map (animated live flows), Devices, Data Path, Traffic
-  Detect          Issues & Spikes, Threats
+  Detect          Issues & Spikes, Threats, Wireless (access points, clients, Bluetooth / BLE,
+                  wireless alerts, sensors; needs FlowScope server 1.4.0)
   Infrastructure  Routers (inventory, NAT chain, guarded changes, backups, audit log)
   Tools           Analysis (protocols, top talkers, conversation matrix, DNS log, bandwidth history,
-                  flow search, PCAP export), Tracers, TriKey Live
+                  flow search, PCAP export), Toolkit (ping, traceroute, DNS incl. ALL, TLS certificate,
+                  HTTP headers, banner grab, whois, ASN, subnet calculator, MAC vendor, port check and
+                  Wake-on-LAN with confirmation, hash / encode / decode, bandwidth test), Tracers, TriKey Live
   System          Settings (server URL, connection test, theme, frame-rate cap, notifications)
 
 Double-click any device (map, devices table, data path) to open its own window: performance graphs,

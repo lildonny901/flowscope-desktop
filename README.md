@@ -7,8 +7,9 @@
 ## Features
 
 - **Monitor.** Overview, animated Device Map, Devices, Data Path and Traffic.
-- **Detect.** Issues and spikes, Threats.
+- **Detect.** Issues and spikes, Threats, and a Kismet-style **Wireless** view: access points (hidden SSIDs, encryption, signal history), clients (randomized-MAC flag, probe requests), Bluetooth / BLE devices, wireless alerts (evil twin, deauth floods, new devices, probe-heavy clients) and sensor enrolment.
 - **Infrastructure.** Routers: inventory, NAT chain, guarded changes with backups and an audit log.
+- **Toolkit.** Ping, traceroute, DNS (all record types), whois / ASN, subnet calculator, MAC vendor, TLS certificate inspector, HTTP headers, banner grab, bandwidth test, hash / base64 / URL encode-decode, plus port check and Wake-on-LAN behind a confirmation dialog.
 - **Tools.** Analysis (protocols, top talkers, conversation matrix, DNS log, bandwidth history, flow search, PCAP export), Tracers, TriKey Live.
 - **Per-device windows.** Double-click any device for performance graphs, a Task Manager (with the FlowScope Agent), flows, spikes and identification evidence.
 - **System tray.** Notifications, start hidden at login, close-to-tray.

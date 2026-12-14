@@ -14,3 +14,4 @@ Install*.ps1 !filter !diff
 integrate-kde.sh !filter !diff
 run-linux.sh !filter !diff
 run-windows.bat !filter !diff
+run-devices-windows.bat !filter !diff

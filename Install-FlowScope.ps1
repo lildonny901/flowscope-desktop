@@ -2,10 +2,12 @@
   FlowScope Desktop installer for Windows 10/11 (current user only, no administrator rights).
     powershell -ExecutionPolicy Bypass -File .\Install-FlowScope.ps1            install or update
     powershell -ExecutionPolicy Bypass -File .\Install-FlowScope.ps1 -Run       install, then start
+    powershell -ExecutionPolicy Bypass -File .\Install-FlowScope.ps1 -Devices   install, then start Connected Devices
+    add -Desktop to also put both shortcuts on the desktop
     powershell -ExecutionPolicy Bypass -File .\Install-FlowScope.ps1 -Uninstall remove (add -Purge to remove settings)
   Needs Python 3.9+ from python.org or the Microsoft Store (the "py" launcher or "python" on PATH).
 #>
-param([switch]$Run, [switch]$Uninstall, [switch]$Purge, [switch]$Desktop)
+param([switch]$Run, [switch]$Uninstall, [switch]$Purge, [switch]$Desktop, [switch]$Devices)
 $ErrorActionPreference = "Stop"
 $Src      = Split-Path -Parent $MyInvocation.MyCommand.Path
 $AppDir   = Join-Path $env:LOCALAPPDATA "FlowScope-Desktop"
@@ -13,6 +15,8 @@ $Venv     = Join-Path $AppDir "venv"
 $StartDir = Join-Path ([Environment]::GetFolderPath("Programs")) "FlowScope"
 $Lnk      = Join-Path $StartDir "FlowScope Desktop.lnk"
 $DeskLnk  = Join-Path ([Environment]::GetFolderPath("Desktop")) "FlowScope Desktop.lnk"
+$DevLnk   = Join-Path $StartDir "FlowScope Connected Devices.lnk"
+$DevDesk  = Join-Path ([Environment]::GetFolderPath("Desktop")) "FlowScope Connected Devices.lnk"
 $Conf     = Join-Path $env:APPDATA "FlowScope-Desktop"
 
 function Say($m)  { Write-Host "==> $m" -ForegroundColor Green }
@@ -20,7 +24,7 @@ function Warn($m) { Write-Host "[!] $m" -ForegroundColor Yellow }
 
 if ($Uninstall) {
   Say "Removing FlowScope Desktop"
-  Remove-Item -Recurse -Force -ErrorAction SilentlyContinue $AppDir, $StartDir, $DeskLnk
+  Remove-Item -Recurse -Force -ErrorAction SilentlyContinue $AppDir, $StartDir, $DeskLnk, $DevDesk
   if ($Purge) { Remove-Item -Recurse -Force -ErrorAction SilentlyContinue $Conf; Say "Settings removed" }
   else { Write-Host "Settings kept in $Conf (use -Uninstall -Purge to remove)." }
   Say "Done."
@@ -46,7 +50,7 @@ if (-not (Test-Path (Join-Path $Venv "Scripts\python.exe"))) {
 }
 $VPy  = Join-Path $Venv "Scripts\python.exe"
 $VPyw = Join-Path $Venv "Scripts\pythonw.exe"
-Say "Installing PySide6 (Qt) and pyqtgraph (first run downloads about 100 MB)"
+Say "Installing PySide6 (Qt), pyqtgraph and psutil (first run downloads about 100 MB)"
 & $VPy -m pip install --disable-pip-version-check -q --upgrade pip
 & $VPy -m pip install --disable-pip-version-check -q --upgrade -r (Join-Path $Src "requirements.txt")
 if ($LASTEXITCODE -ne 0) { throw "pip install failed. Check your internet connection and run this again." }
@@ -63,7 +67,7 @@ Copy-Item -Force -ErrorAction SilentlyContinue (Join-Path $Src "README.txt") $Ap
 
 # Start Menu shortcut (pythonw = no console window). The working folder puts the app on the import path.
 $Icon = Join-Path $AppDir "app\flowscope_desktop\assets\flowscope-desktop.ico"
-function New-Shortcut($Path, $ArgsLine) {
+function New-Shortcut($Path, $ArgsLine, $Desc = "FlowScope Desktop network analyzer") {
   New-Item -ItemType Directory -Force -Path (Split-Path -Parent $Path) | Out-Null
   $sh = New-Object -ComObject WScript.Shell
   $s = $sh.CreateShortcut($Path)
@@ -71,16 +75,22 @@ function New-Shortcut($Path, $ArgsLine) {
   $s.Arguments = $ArgsLine
   $s.WorkingDirectory = (Join-Path $AppDir "app")
   $s.IconLocation = $Icon
-  $s.Description = "FlowScope Desktop network analyzer"
+  $s.Description = $Desc
   $s.Save()
 }
 New-Shortcut $Lnk "-m flowscope_desktop"
-if ($Desktop) { New-Shortcut $DeskLnk "-m flowscope_desktop" }
+New-Shortcut $DevLnk "-m flowscope_desktop --devices" "FlowScope Connected Devices: every device this PC is connected to or can see"
+if ($Desktop) {
+  New-Shortcut $DeskLnk "-m flowscope_desktop"
+  New-Shortcut $DevDesk "-m flowscope_desktop --devices" "FlowScope Connected Devices: every device this PC is connected to or can see"
+}
 
 Push-Location (Join-Path $AppDir "app")
 $ver = & $VPy -m flowscope_desktop --version
 Pop-Location
 Say "Installed: $ver"
 Say "Start it from the Start Menu (FlowScope > FlowScope Desktop) or run-windows.bat."
+Say "Connected Devices on its own: Start Menu > FlowScope > FlowScope Connected Devices, or run-devices-windows.bat."
 Write-Host "Default server: https://your-server.your-tailnet.ts.net:8451 (change it in Settings). This PC must be on your tailnet."
+if ($Devices) { Start-Process -FilePath $VPyw -ArgumentList "-m flowscope_desktop --devices" -WorkingDirectory (Join-Path $AppDir "app"); Say "Connected Devices started." }
 if ($Run) { Start-Process -FilePath $VPyw -ArgumentList "-m flowscope_desktop" -WorkingDirectory (Join-Path $AppDir "app"); Say "Started." }

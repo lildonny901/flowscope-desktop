@@ -1,8 +1,19 @@
-# FlowScope Desktop 1.5.0
+# FlowScope Desktop 1.11.0
 
 **A native desktop console for FlowScope.** FlowScope Desktop (Qt / PySide6) connects to your FlowScope server over your tailnet and presents the whole network as a fast, native application: no browser, smooth animated live flows, per-device windows and system-tray alerts.
 
 ![Overview](screenshots/overview.png)
+
+## What's new since 1.5.0
+
+- **1.11.0: App events in the SIEM.** NetSim Lab 8.2, TriKey Vault 1.10 and Donny AI 3.3 events show up in SIEM > Search (sourcetype=netsim / trikey / donnyai) the same way Bulwark does, with an "App security alert" rule, saved searches and an "Events by app" panel. App Events from a FlowScope Network Analyzer 1.5+ server are indexed too. Events are metadata only, and each app can be switched off under SIEM > Settings > Data sources.
+- **1.10.0: Bulwark Endpoint Security events** are followed automatically (sourcetype=bulwark) and raise "Bulwark endpoint alert" alerts.
+- **1.9.0: Message Board** for devices on your Tailscale network, with direct messages and owner / administrator / regular user roles.
+- **1.8.0: SIEM collects logs from other devices**: syslog receiver (off by default, sender allowlist), read-only SSH journal pull with host key checking, and setup text for Linux, Windows and network gear.
+- **1.7.0: Device details and Router view**: per-device tabs, Cisco IOS / IOS-XE, UPnP and SNMP read, and guarded changes with plan, confirm, backup, verify and rollback. Credentials stay in the system keyring or an encrypted file.
+- **1.6.0: SIEM**: local full-text event store with Splunk-style search, timeline, saved searches, correlation rules and a dashboard.
+
+The full change list is in [README.txt](README.txt).
 
 ## Features
 

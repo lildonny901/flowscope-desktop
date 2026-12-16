@@ -161,13 +161,13 @@ cat > "$DEV_DESKTOP" <<EOF
 [Desktop Entry]
 Type=Application
 Name=FlowScope Connected Devices
-GenericName=Connected Devices
-Comment=Every device this computer is connected to or can see: live topology, connections and processes (local, passive)
+GenericName=Connected Devices and SIEM
+Comment=Every device this computer is connected to or can see, plus device details, SIEM search and alerts with logs from other devices, and router access with confirmed changes (local)
 Exec=$DEV_LAUNCHER
 Icon=$APP_ID
 Terminal=false
 Categories=Network;Monitor;System;Qt;
-Keywords=network;devices;connections;arp;neighbors;tailscale;topology;
+Keywords=network;devices;connections;arp;neighbors;tailscale;topology;siem;splunk;logs;alerts;
 StartupNotify=true
 StartupWMClass=flowscope-devices
 EOF
@@ -190,7 +190,7 @@ case ":$PATH:" in
 esac
 echo
 say "Open it from the KDE menu (Internet / System > FlowScope Desktop) or run:  $APP_ID"
-say "Connected Devices on its own: KDE menu > FlowScope Connected Devices, or run:  flowscope-devices"
+say "Connected Devices and SIEM on their own: KDE menu > FlowScope Connected Devices, or run:  flowscope-devices"
 echo "${c_dim}Default server: https://your-server.your-tailnet.ts.net:8451  (change it in Settings). Uninstall: ./install-kali.sh --uninstall${c_off}"
 if [ "$RUN" = "1" ]; then
   nohup "$LAUNCHER" >/dev/null 2>&1 &

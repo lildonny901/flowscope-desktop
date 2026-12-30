@@ -1,63 +1,99 @@
-# FlowScope Desktop 1.11.0
+# FlowScope 2.0.0 — Offline + Networks
 
-**A native desktop console for FlowScope.** FlowScope Desktop (Qt / PySide6) connects to your FlowScope server over your tailnet and presents the whole network as a fast, native application: no browser, smooth animated live flows, per-device windows and system-tray alerts.
+This is the current offline FlowScope desktop app. It replaces the earlier desktop console for Linux and no longer needs a separate FlowScope server.
 
-![Overview](screenshots/overview.png)
+FlowScope finds the devices on your network and shows how data flows between them. It runs entirely on your own computer, at **http://127.0.0.1:8451/**. After you install it, **you don't need the internet or Tailscale** to use it.
 
-## What's new since 1.5.0
+This edition is for **Linux**: Kali, Debian, Ubuntu and other systems that use apt.
 
-- **1.11.0: App events in the SIEM.** NetSim Lab 8.2, TriKey Vault 1.10 and Donny AI 3.3 events show up in SIEM > Search (sourcetype=netsim / trikey / donnyai) the same way Bulwark does, with an "App security alert" rule, saved searches and an "Events by app" panel. App Events from a FlowScope Network Analyzer 1.5+ server are indexed too. Events are metadata only, and each app can be switched off under SIEM > Settings > Data sources.
-- **1.10.0: Bulwark Endpoint Security events** are followed automatically (sourcetype=bulwark) and raise "Bulwark endpoint alert" alerts.
-- **1.9.0: Message Board** for devices on your Tailscale network, with direct messages and owner / administrator / regular user roles.
-- **1.8.0: SIEM collects logs from other devices**: syslog receiver (off by default, sender allowlist), read-only SSH journal pull with host key checking, and setup text for Linux, Windows and network gear.
-- **1.7.0: Device details and Router view**: per-device tabs, Cisco IOS / IOS-XE, UPnP and SNMP read, and guarded changes with plan, confirm, backup, verify and rollback. Credentials stay in the system keyring or an encrypted file.
-- **1.6.0: SIEM**: local full-text event store with Splunk-style search, timeline, saved searches, correlation rules and a dashboard.
+## What FlowScope does
 
-The full change list is in [README.txt](README.txt).
+- Finds computers, phones, printers, routers and other devices on the networks you choose.
+- Shows those devices in a list and on an interactive device map.
+- Optionally checks 12 common ports to show which services are open on each device.
+- Displays local traffic and helps you find connection problems.
 
-## Features
+## Install the easy way
 
-- **Monitor.** Overview, animated Device Map, Devices, Connected Devices, Data Path and Traffic.
-- **Detect.** Issues and spikes, Threats, and a Kismet-style **Wireless** view: access points (hidden SSIDs, encryption, signal history), clients (randomized-MAC flag, probe requests), Bluetooth / BLE devices, wireless alerts (evil twin, deauth floods, new devices, probe-heavy clients) and sensor enrolment.
-- **Infrastructure.** Routers: inventory, NAT chain, guarded changes with backups and an audit log.
-- **Toolkit.** Ping, traceroute, DNS (all record types), whois / ASN, subnet calculator, MAC vendor, TLS certificate inspector, HTTP headers, banner grab, bandwidth test, hash / base64 / URL encode-decode, plus port check and Wake-on-LAN behind a confirmation dialog.
-- **Tools.** Analysis (protocols, top talkers, conversation matrix, DNS log, bandwidth history, flow search, PCAP export), Tracers, TriKey Live.
-- **Connected Devices (new in 1.5.0).** A native view, also available in its own window, that shows every device the computer it runs on is connected to or can see: a live topology map with this computer in the center linked to the gateway, local devices, Tailscale peers and internet hosts grouped by organization; a sortable, filterable device table; the full connections list with the owning process; a "This computer" tab (interfaces, routes, gateway, DNS, Wi-Fi, Tailscale, listening ports); and a details panel for each device. Includes MAC vendor lookup, auto-refresh and CSV / JSON export. Discovery is fully passive: it reads local connection, neighbor and route tables and listens for mDNS / SSDP announcements, and never scans or probes. It runs on the local computer and does not need the FlowScope server.
-- **Per-device windows.** Double-click any device for performance graphs, a Task Manager (with the FlowScope Agent), flows, spikes and identification evidence.
-- **System tray.** Notifications, start hidden at login, close-to-tray.
-- **Themes and performance controls** (frame-rate cap) in Settings.
+1. Close FlowScope if you already have it open.
+2. Open **Terminal**.
+3. Copy and paste this command and press **Enter**:
 
-![Device map](screenshots/map.png)
-![Devices](screenshots/devices.png)
-![Analysis](screenshots/analysis.png)
-![Device performance](screenshots/device-performance.png)
+       curl -fsSLo /tmp/flowscope-install.sh https://github.com/lildonny901/FlowScope/releases/download/v2.0.0/install.sh && bash /tmp/flowscope-install.sh
 
-## Connected Devices
+4. If asked, type your computer password and press **Enter**. You won't see the letters while typing; this is normal.
+5. When it says **FlowScope 2.0.0 is installed**, open your app menu, search for **FlowScope**, and click it. If you have a Desktop folder, the installer also adds a FlowScope shortcut there.
 
-![Connected Devices topology](screenshots/connected-devices-topology.png)
-![Connected Devices table](screenshots/connected-devices-table.png)
-![Connected Devices details](screenshots/connected-devices-details.png)
+Installing can download needed packages. Once it is installed, the app works offline.
 
-## Install
+## Install from the downloaded ZIP
 
-| Platform | Steps |
-|---|---|
-| Kali / Debian / Ubuntu | ./install-kali.sh (user-local, no sudo): creates a virtual environment, the flowscope-desktop launcher and a KDE menu entry. Options: --run, --devices, --autostart, --uninstall |
-| Connected Devices on Kali | ./install-kali.sh --devices (installs, then opens Connected Devices), then start it any time with flowscope-devices or from the KDE menu under FlowScope Connected Devices |
-| Windows 10 / 11 | Install Python 3.9+, then run-windows.bat, or powershell -ExecutionPolicy Bypass -File .\Install-FlowScope.ps1 -Run |
-| Connected Devices on Windows | Double-click run-devices-windows.bat (no administrator rights needed) |
+1. Download **[FlowScope-Offline-2.0.0.zip](https://github.com/lildonny901/flowscope-desktop/releases/download/v2.0.0/FlowScope-Offline-2.0.0.zip)**.
+2. Open Terminal and run:
 
-Start with flowscope-desktop, or point it at another server with flowscope-desktop --server=https://your-server:8451. The computer must be signed in to the same Tailscale tailnet as the FlowScope server (companion repository: flowscope-network-analyzer). See docs/USER-GUIDE.txt for the full guide.
+       cd ~/Downloads
+       unzip FlowScope-Offline-2.0.0.zip
+       cd FlowScope
+       bash install.sh
 
-Screenshots in this repository were captured against a seeded test network with placeholder names and addresses.
+   You can also right-click the ZIP file in your file manager, choose **Extract Here**, then right-click inside the extracted **FlowScope** folder and choose **Open Terminal Here**.
+3. Open **FlowScope** from your app menu.
 
-## Source code
+The installer adds any missing packages (**python3**, **python3-gi**, **gir1.2-gtk-3.0**, **gir1.2-webkit2-4.1**, **iproute2**, **iputils-ping**), installs FlowScope for your user only, and creates the app menu entry. Don't run the installer itself with **sudo**.
 
-The source code in this repository is encrypted with [git-crypt](https://github.com/AGWA/git-crypt) so it cannot be copied or misused.
-The README, documentation, screenshots and user-facing install scripts stay readable.
-Access to the source is available on request: open an issue or contact the repository owner [@lildonny901](https://github.com/lildonny901).
-Once you have a key file: `git clone <repo-url> && cd <repo> && git-crypt unlock /path/to/key`.
+## Use the Networks tab
+
+The first time you open FlowScope, it asks **"Which networks should FlowScope scan?"** Nothing is scanned until you save your choice.
+
+1. Tick the connections you want to scan:
+   - **Local:** your Ethernet or Wi-Fi network. These are ticked to start with.
+   - **VPN:** connected VPN networks, such as WireGuard. These are off until you tick them.
+   - **Tailscale:** the devices in your own Tailscale network, with their names when available. These are off until you tick them.
+2. Press **Save selection**.
+3. Click **Scan selected networks** to look for devices, or **Scan + light port check** to also check common ports.
+
+Open the **Networks** tab in the main menu at any time to change your selection. FlowScope remembers your choice and automatically scans the selected networks every 10 minutes. Each result says which network and connection the device was found on.
+
+To finish, close the FlowScope window. This also stops the built-in server.
+
+## Safety
+
+**FlowScope scans only the networks your computer is connected to and that you selected. It never scans the internet.** It refuses public internet addresses and addresses outside your selected networks. Internet lookups, such as whois and threat-feed downloads, are turned off.
+
+- A single sweep covers at most 1,024 addresses on a network; larger networks are limited automatically.
+- Tailscale discovery checks only known devices in your tailnet.
+- Only scan networks that you own or have permission to check.
+- The app's server listens only on your own computer (127.0.0.1), so other devices can't open it.
+
+## Update
+
+Close FlowScope and repeat the install steps with the newer version. Your saved history and network choices are kept.
+
+## Uninstall
+
+Close FlowScope, open Terminal and run:
+
+    bash ~/.local/share/flowscope-app/uninstall.sh
+
+This removes the app, its menu entry and its Desktop shortcut. It keeps your saved history and settings in case you install FlowScope again.
+
+To remove your saved history and settings too, run this before removing the app, or later from the unzipped **FlowScope** folder:
+
+    bash uninstall.sh --purge
+
+System packages installed for FlowScope are left in place because other programs may use them.
+
+## If something goes wrong
+
+- **The installer says it can't find a file:** unzip the whole download, open Terminal inside the **FlowScope** folder, and run **bash install.sh** again.
+- **unzip: command not found:** install it with **sudo apt-get install unzip**, or use the easy install command above.
+- **The Desktop shortcut doesn't open:** use the app menu, or right-click the shortcut and choose **Allow Launching**. From Terminal, run **~/.local/bin/flowscope**.
+- **The browser says "This site can't provide a secure connection":** open FlowScope from its app menu. If your browser changes the address to HTTPS, add **http://127.0.0.1:8451/** as an exception in that browser.
+- **FlowScope opens an old server saved from a previous version:** close it and run **~/.local/bin/flowscope --use-local**, then open FlowScope again.
+- **FlowScope says it can't reach its server:** another program may be using port 8451. Close that program and try again.
+- **A VPN or Tailscale network is missing:** connect to it, then reopen the **Networks** tab.
+- **Need more details:** the log is in **~/.local/share/flowscope-app/run/server.log**. Check whether the server is running with **~/.local/bin/flowscope --server-status**.
 
 ## License
 
-Copyright (c) 2026 Buford. All rights reserved. See [LICENSE](LICENSE).
+See [LICENSE](LICENSE).

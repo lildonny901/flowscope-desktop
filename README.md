@@ -1,45 +1,80 @@
-# FlowScope 2.0.0 — Offline + Networks
+# FlowScope 2.1.0 — Network Tools + Windows
 
-This is the current offline FlowScope desktop app. It replaces the earlier desktop console for Linux and no longer needs a separate FlowScope server.
+This is the current offline FlowScope desktop app. It replaces the earlier desktop console and no longer needs a separate FlowScope server. Version 2.1.0 adds a Windows build; the earlier Windows console remains available in the older releases.
 
 FlowScope finds the devices on your network and shows how data flows between them. It runs entirely on your own computer, at **http://127.0.0.1:8451/**. After you install it, **you don't need the internet or Tailscale** to use it.
 
-This edition is for **Linux**: Kali, Debian, Ubuntu and other systems that use apt.
+Version 2.1.0 adds **real network tools** for every device FlowScope finds, and a **Windows version**.
+
+## Downloads
+
+| System | Download |
+| --- | --- |
+| Linux (Kali, Debian, Ubuntu) | [FlowScope-Offline-2.1.0.zip](https://github.com/lildonny901/FlowScope/releases/download/v2.1.0/FlowScope-Offline-2.1.0.zip) and [install.sh](https://github.com/lildonny901/FlowScope/releases/download/v2.1.0/install.sh) |
+| Windows 10 and 11 (64-bit) | [FlowScope-Windows-2.1.0.zip](https://github.com/lildonny901/FlowScope/releases/download/v2.1.0/FlowScope-Windows-2.1.0.zip) and [install.ps1](https://github.com/lildonny901/FlowScope/releases/download/v2.1.0/install.ps1) |
+| Checksums | [SHA256SUMS](https://github.com/lildonny901/FlowScope/releases/download/v2.1.0/SHA256SUMS) |
 
 ## What FlowScope does
 
 - Finds computers, phones, printers, routers and other devices on the networks you choose.
 - Shows those devices in a list and on an interactive device map.
 - Optionally checks 12 common ports to show which services are open on each device.
+- Runs real network tools on any device it finds: ping, traceroute, a quick nmap scan, curl and WhatWeb.
 - Displays local traffic and helps you find connection problems.
 
-## Install the easy way
+## Install on Linux
+
+### The easy way
 
 1. Close FlowScope if you already have it open.
 2. Open **Terminal**.
 3. Copy and paste this command and press **Enter**:
 
-       curl -fsSLo /tmp/flowscope-install.sh https://github.com/lildonny901/FlowScope/releases/download/v2.0.0/install.sh && bash /tmp/flowscope-install.sh
+       curl -fsSLo /tmp/flowscope-install.sh https://github.com/lildonny901/FlowScope/releases/download/v2.1.0/install.sh && bash /tmp/flowscope-install.sh
 
 4. If asked, type your computer password and press **Enter**. You won't see the letters while typing; this is normal.
-5. When it says **FlowScope 2.0.0 is installed**, open your app menu, search for **FlowScope**, and click it. If you have a Desktop folder, the installer also adds a FlowScope shortcut there.
+5. When it says **FlowScope 2.1.0 is installed**, open your app menu, search for **FlowScope**, and click it.
 
-Installing can download needed packages. Once it is installed, the app works offline.
+### From the downloaded ZIP
 
-## Install from the downloaded ZIP
-
-1. Download **[FlowScope-Offline-2.0.0.zip](https://github.com/lildonny901/flowscope-desktop/releases/download/v2.0.0/FlowScope-Offline-2.0.0.zip)**.
+1. Download **FlowScope-Offline-2.1.0.zip**.
 2. Open Terminal and run:
 
        cd ~/Downloads
-       unzip FlowScope-Offline-2.0.0.zip
+       unzip FlowScope-Offline-2.1.0.zip
        cd FlowScope
        bash install.sh
 
-   You can also right-click the ZIP file in your file manager, choose **Extract Here**, then right-click inside the extracted **FlowScope** folder and choose **Open Terminal Here**.
 3. Open **FlowScope** from your app menu.
 
-The installer adds any missing packages (**python3**, **python3-gi**, **gir1.2-gtk-3.0**, **gir1.2-webkit2-4.1**, **iproute2**, **iputils-ping**), installs FlowScope for your user only, and creates the app menu entry. Don't run the installer itself with **sudo**.
+The installer adds any missing packages (**python3**, **python3-gi**, **gir1.2-gtk-3.0**, **gir1.2-webkit2-4.1**, **iproute2**, **iputils-ping**) and installs FlowScope for your user only. Don't run the installer itself with **sudo**.
+
+For the network tools, install the real programs if they are missing:
+
+    sudo apt install nmap whatweb curl traceroute
+
+## Install on Windows
+
+1. Download **FlowScope-Windows-2.1.0.zip**.
+2. Right-click the ZIP file and choose **Extract All...**, then click **Extract**.
+3. Open the extracted folder and double-click **install.bat**.
+   If Windows asks, allow PowerShell to run it. It installs FlowScope for your user only, so no administrator is needed.
+4. FlowScope opens. Later, open the **Start** menu, type **FlowScope** and press **Enter**.
+
+Or, in PowerShell, from the extracted folder:
+
+    powershell -ExecutionPolicy Bypass -File .\install.ps1
+
+Add **-Desktop** to also get a Desktop shortcut. If you don't want to install it, open the **FlowScope** folder and double-click **FlowScope.exe**.
+
+FlowScope shows its window with Microsoft Edge WebView2, which comes with Windows 11 and most Windows 10 computers. If WebView2 isn't available, FlowScope opens in your default web browser and shows a small FlowScope window. Close that small window to stop FlowScope.
+
+### Network tools on Windows
+
+- **Ping** uses `ping.exe`. **Traceroute** uses `tracert.exe`. **curl** uses `curl.exe`, which is included with Windows 10 and Windows 11.
+- **Quick nmap scan** needs Nmap for Windows. If it isn't installed, FlowScope says so. Get it from [nmap.org/download.html](https://nmap.org/download.html), then restart FlowScope.
+- **WhatWeb** needs Ruby and usually isn't installed on Windows. If it's missing, FlowScope says so. You can install it with WSL (`sudo apt install whatweb` inside WSL) or with Ruby for Windows.
+- **Tailscale ping** uses `C:\Program Files\Tailscale\tailscale.exe`.
 
 ## Use the Networks tab
 
@@ -47,18 +82,28 @@ The first time you open FlowScope, it asks **"Which networks should FlowScope sc
 
 1. Tick the connections you want to scan:
    - **Local:** your Ethernet or Wi-Fi network. These are ticked to start with.
-   - **VPN:** connected VPN networks, such as WireGuard. These are off until you tick them.
+   - **VPN:** connected VPN networks, such as WireGuard or OpenVPN. These are off until you tick them.
    - **Tailscale:** the devices in your own Tailscale network, with their names when available. These are off until you tick them.
 2. Press **Save selection**.
 3. Click **Scan selected networks** to look for devices, or **Scan + light port check** to also check common ports.
 
 Open the **Networks** tab in the main menu at any time to change your selection. FlowScope remembers your choice and automatically scans the selected networks every 10 minutes. Each result says which network and connection the device was found on.
 
-To finish, close the FlowScope window. This also stops the built-in server.
+## Device network tools
 
-## Safety
+Any device FlowScope finds on a Local, VPN or Tailscale connection you ticked can be checked with the real programs installed on your computer. FlowScope shows their actual output as it arrives.
 
-**FlowScope scans only the networks your computer is connected to and that you selected. It never scans the internet.** It refuses public internet addresses and addresses outside your selected networks. Internet lookups, such as whois and threat-feed downloads, are turned off.
+Open the tools from the **Device network tools** panel in **Toolkit**, or press **Tools** next to a device (or right-click it) in **Networks**, **Devices** or **Device Map**.
+
+- **Ping:** ICMP ping. If a Tailscale device doesn't answer, FlowScope tries `tailscale ping`, and then a TCP connection. The result says which method worked.
+- **Traceroute:** `traceroute` on Linux (`tracepath` if traceroute isn't installed), or `tracert` on Windows.
+- **Quick nmap scan:** `nmap -T4 -F`, with optional service detection (`-sV`). One device, or a selected subnet no larger than /24.
+- **curl:** a GET or HEAD request that shows headers, status and timing.
+- **WhatWeb:** identifies web technologies at the low aggression level (1).
+
+## Only your own connected networks
+
+**FlowScope only works on networks this computer is connected to and that you ticked, plus this computer itself. It never scans the internet.** Every tool uses the same list of allowed networks. Public internet addresses, and names that point outside your ticked networks, are refused, and the address is checked again right before each tool runs. Internet lookups, such as whois and threat-feed downloads, are turned off.
 
 - A single sweep covers at most 1,024 addresses on a network; larger networks are limited automatically.
 - Tailscale discovery checks only known devices in your tailnet.
@@ -71,28 +116,26 @@ Close FlowScope and repeat the install steps with the newer version. Your saved 
 
 ## Uninstall
 
-Close FlowScope, open Terminal and run:
+**Linux:** close FlowScope, open Terminal and run:
 
     bash ~/.local/share/flowscope-app/uninstall.sh
 
-This removes the app, its menu entry and its Desktop shortcut. It keeps your saved history and settings in case you install FlowScope again.
+**Windows:** open PowerShell and run:
 
-To remove your saved history and settings too, run this before removing the app, or later from the unzipped **FlowScope** folder:
+    powershell -ExecutionPolicy Bypass -File "%LOCALAPPDATA%\Programs\FlowScope\uninstall.ps1"
 
-    bash uninstall.sh --purge
-
-System packages installed for FlowScope are left in place because other programs may use them.
+Your saved history and settings are kept in case you install FlowScope again.
 
 ## If something goes wrong
 
-- **The installer says it can't find a file:** unzip the whole download, open Terminal inside the **FlowScope** folder, and run **bash install.sh** again.
-- **unzip: command not found:** install it with **sudo apt-get install unzip**, or use the easy install command above.
-- **The Desktop shortcut doesn't open:** use the app menu, or right-click the shortcut and choose **Allow Launching**. From Terminal, run **~/.local/bin/flowscope**.
-- **The browser says "This site can't provide a secure connection":** open FlowScope from its app menu. If your browser changes the address to HTTPS, add **http://127.0.0.1:8451/** as an exception in that browser.
-- **FlowScope opens an old server saved from a previous version:** close it and run **~/.local/bin/flowscope --use-local**, then open FlowScope again.
-- **FlowScope says it can't reach its server:** another program may be using port 8451. Close that program and try again.
+- **Linux: the installer says it can't find a file:** unzip the whole download, open Terminal inside the **FlowScope** folder, and run **bash install.sh** again.
+- **Linux: the Desktop shortcut doesn't open:** use the app menu, or right-click the shortcut and choose **Allow Launching**.
+- **Windows: install.bat doesn't install:** open the extracted folder, click the address bar, type `powershell` and press Enter, then run `.\install.ps1` and read the message it shows.
+- **Windows: SmartScreen says "Windows protected your PC":** the app isn't code-signed. If you downloaded it from this page, click **More info**, then **Run anyway**.
+- **A tool says it isn't installed:** follow the note it shows to install that program.
 - **A VPN or Tailscale network is missing:** connect to it, then reopen the **Networks** tab.
-- **Need more details:** the log is in **~/.local/share/flowscope-app/run/server.log**. Check whether the server is running with **~/.local/bin/flowscope --server-status**.
+- **FlowScope says it can't reach its server:** another program may be using port 8451. Close that program and try again.
+- **Need more details:** on Linux the log is in **~/.local/share/flowscope-app/run/server.log**; on Windows it is in **%LOCALAPPDATA%\FlowScope\run\server.log**.
 
 ## License
 

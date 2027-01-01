@@ -1,4 +1,4 @@
-# FlowScope 2.1.0 — Network Tools + Windows
+# FlowScope 2.1.1 — Network Tools + Windows
 
 This is the current offline FlowScope desktop app. It replaces the earlier desktop console and no longer needs a separate FlowScope server. Version 2.1.0 adds a Windows build; the earlier Windows console remains available in the older releases.
 
@@ -10,9 +10,15 @@ Version 2.1.0 adds **real network tools** for every device FlowScope finds, and 
 
 | System | Download |
 | --- | --- |
-| Linux (Kali, Debian, Ubuntu) | [FlowScope-Offline-2.1.0.zip](https://github.com/lildonny901/FlowScope/releases/download/v2.1.0/FlowScope-Offline-2.1.0.zip) and [install.sh](https://github.com/lildonny901/FlowScope/releases/download/v2.1.0/install.sh) |
-| Windows 10 and 11 (64-bit) | [FlowScope-Windows-2.1.0.zip](https://github.com/lildonny901/FlowScope/releases/download/v2.1.0/FlowScope-Windows-2.1.0.zip) and [install.ps1](https://github.com/lildonny901/FlowScope/releases/download/v2.1.0/install.ps1) |
-| Checksums | [SHA256SUMS](https://github.com/lildonny901/FlowScope/releases/download/v2.1.0/SHA256SUMS) |
+| Linux (Kali, Debian, Ubuntu) | [FlowScope-2.1.1-public.zip](https://github.com/lildonny901/flowscope-desktop/releases/download/v2.1.1/FlowScope-2.1.1-public.zip) and [install.sh](https://github.com/lildonny901/flowscope-desktop/releases/download/v2.1.1/install.sh) |
+| Windows 10 and 11 (64-bit) | [FlowScope-Windows-2.1.1-public.zip](https://github.com/lildonny901/flowscope-desktop/releases/download/v2.1.1/FlowScope-Windows-2.1.1-public.zip) and [install.ps1](https://github.com/lildonny901/flowscope-desktop/releases/download/v2.1.1/install.ps1) |
+| Checksums | [SHA256SUMS](https://github.com/lildonny901/flowscope-desktop/releases/download/v2.1.1/SHA256SUMS) |
+
+## What's new in 2.1.1
+
+- The Device Map now fills the full width of the window. Device details open as a panel that you can hide and show again.
+- Fixed a problem that stopped part of the Routers page (the port-mapping form) from loading.
+- FlowScope runs on your own computer and does not send reports anywhere by default.
 
 ## What FlowScope does
 
@@ -30,18 +36,18 @@ Version 2.1.0 adds **real network tools** for every device FlowScope finds, and 
 2. Open **Terminal**.
 3. Copy and paste this command and press **Enter**:
 
-       curl -fsSLo /tmp/flowscope-install.sh https://github.com/lildonny901/FlowScope/releases/download/v2.1.0/install.sh && bash /tmp/flowscope-install.sh
+       curl -fsSLo /tmp/flowscope-install.sh https://github.com/lildonny901/flowscope-desktop/releases/download/v2.1.1/install.sh && bash /tmp/flowscope-install.sh
 
 4. If asked, type your computer password and press **Enter**. You won't see the letters while typing; this is normal.
-5. When it says **FlowScope 2.1.0 is installed**, open your app menu, search for **FlowScope**, and click it.
+5. When it says **FlowScope 2.1.1 is installed**, open your app menu, search for **FlowScope**, and click it.
 
 ### From the downloaded ZIP
 
-1. Download **FlowScope-Offline-2.1.0.zip**.
+1. Download **FlowScope-2.1.1-public.zip**.
 2. Open Terminal and run:
 
        cd ~/Downloads
-       unzip FlowScope-Offline-2.1.0.zip
+       unzip FlowScope-2.1.1-public.zip
        cd FlowScope
        bash install.sh
 
@@ -55,7 +61,7 @@ For the network tools, install the real programs if they are missing:
 
 ## Install on Windows
 
-1. Download **FlowScope-Windows-2.1.0.zip**.
+1. Download **FlowScope-Windows-2.1.1-public.zip**.
 2. Right-click the ZIP file and choose **Extract All...**, then click **Extract**.
 3. Open the extracted folder and double-click **install.bat**.
    If Windows asks, allow PowerShell to run it. It installs FlowScope for your user only, so no administrator is needed.

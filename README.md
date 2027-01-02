@@ -1,30 +1,18 @@
-# FlowScope 2.1.2 — Network Tools + Windows
+# FlowScope 2.2.0 — Network Tools + Windows
 
 This is the current offline FlowScope desktop app. It replaces the earlier desktop console and no longer needs a separate FlowScope server. Version 2.1.0 adds a Windows build; the earlier Windows console remains available in the older releases.
 
 FlowScope finds the devices on your network and shows how data flows between them. It runs entirely on your own computer, at **http://127.0.0.1:8451/**. After you install it, **you don't need the internet or Tailscale** to use it.
 
-Version 2.1.0 adds **real network tools** for every device FlowScope finds, and a **Windows version**.
+Version 2.2.0 lets you save or print your results as CSV, PDF, JSON or a printable report. It works on full-size screens, phones and tablets, and includes versions for Linux and Windows.
 
 ## Downloads
 
 | System | Download |
 | --- | --- |
-| Linux (Kali, Debian, Ubuntu) | [FlowScope-2.1.2-public.zip](https://github.com/lildonny901/flowscope-desktop/releases/download/v2.1.2/FlowScope-2.1.2-public.zip) and [install.sh](https://github.com/lildonny901/flowscope-desktop/releases/download/v2.1.2/install.sh) |
-| Windows 10 and 11 (64-bit) | [FlowScope-Windows-2.1.2-public.zip](https://github.com/lildonny901/flowscope-desktop/releases/download/v2.1.2/FlowScope-Windows-2.1.2-public.zip) and [install.ps1](https://github.com/lildonny901/flowscope-desktop/releases/download/v2.1.2/install.ps1) |
-| Checksums | [SHA256SUMS](https://github.com/lildonny901/flowscope-desktop/releases/download/v2.1.2/SHA256SUMS) |
-
-## What's new in 2.1.2
-
-- Every tab now uses the full width of the screen. Wide screens show related panels side by side.
-- The layout adapts to phones and tablets, with a compact menu, larger touch controls, and pinch, pan and tap controls on the Device Map.
-- FlowScope can be added to the Home Screen on iPhone, iPad and Android when opened through HTTPS (or on the computer itself through localhost).
-
-## What's new in 2.1.1
-
-- The Device Map now fills the full width of the window. Device details open as a panel that you can hide and show again.
-- Fixed a problem that stopped part of the Routers page (the port-mapping form) from loading.
-- FlowScope runs on your own computer and does not send reports anywhere by default.
+| Linux (Kali, Debian, Ubuntu) | [FlowScope-2.2.0-public.zip](https://github.com/lildonny901/flowscope-desktop/releases/download/v2.2.0/FlowScope-2.2.0-public.zip) and [install.sh](https://github.com/lildonny901/flowscope-desktop/releases/download/v2.2.0/install.sh) |
+| Windows 10 and 11 (64-bit) | [FlowScope-Windows-2.2.0-public.zip](https://github.com/lildonny901/flowscope-desktop/releases/download/v2.2.0/FlowScope-Windows-2.2.0-public.zip) and [install.ps1](https://github.com/lildonny901/flowscope-desktop/releases/download/v2.2.0/install.ps1) |
+| Checksums | [SHA256SUMS](https://github.com/lildonny901/flowscope-desktop/releases/download/v2.2.0/SHA256SUMS) |
 
 ## What FlowScope does
 
@@ -36,24 +24,27 @@ Version 2.1.0 adds **real network tools** for every device FlowScope finds, and 
 
 ## Install on Linux
 
-### The easy way
+### Install from this ZIP
 
 1. Close FlowScope if you already have it open.
 2. Open **Terminal**.
 3. Copy and paste this command and press **Enter**:
 
-       curl -fsSLo /tmp/flowscope-install.sh https://github.com/lildonny901/flowscope-desktop/releases/download/v2.1.2/install.sh && bash /tmp/flowscope-install.sh
+       cd ~/Downloads
+       unzip FlowScope-2.2.0-public.zip
+       cd FlowScope
+       bash install.sh
 
 4. If asked, type your computer password and press **Enter**. You won't see the letters while typing; this is normal.
-5. When it says **FlowScope 2.1.2 is installed**, open your app menu, search for **FlowScope**, and click it.
+5. When it says **FlowScope offline edition installed**, open your app menu, search for **FlowScope**, and click it.
 
 ### From the downloaded ZIP
 
-1. Download **FlowScope-2.1.2-public.zip**.
+1. Download **FlowScope-2.2.0-public.zip**.
 2. Open Terminal and run:
 
        cd ~/Downloads
-       unzip FlowScope-2.1.2-public.zip
+       unzip FlowScope-2.2.0-public.zip
        cd FlowScope
        bash install.sh
 
@@ -67,7 +58,7 @@ For the network tools, install the real programs if they are missing:
 
 ## Install on Windows
 
-1. Download **FlowScope-Windows-2.1.2-public.zip**.
+1. Download **FlowScope-Windows-2.2.0-public.zip**.
 2. Right-click the ZIP file and choose **Extract All...**, then click **Extract**.
 3. Open the extracted folder and double-click **install.bat**.
    If Windows asks, allow PowerShell to run it. It installs FlowScope for your user only, so no administrator is needed.
@@ -88,22 +79,39 @@ FlowScope shows its window with Microsoft Edge WebView2, which comes with Window
 - **WhatWeb** needs Ruby and usually isn't installed on Windows. If it's missing, FlowScope says so. You can install it with WSL (`sudo apt install whatweb` inside WSL) or with Ruby for Windows.
 - **Tailscale ping** uses `C:\Program Files\Tailscale\tailscale.exe`.
 
+## Save or print your results
+
+1. Open the page you want, such as **Devices**, **Traffic**, **Networks** or **Toolkit**.
+2. Click **Export / Print** at the top of the page, or the **Export / Print** button next to a list or result.
+3. Choose the output you want and how to save it:
+   - **CSV**: open the results in Excel, LibreOffice or another spreadsheet.
+   - **PDF**: save a document with a title, the date and numbered pages.
+   - **JSON**: save all fields for use in another app.
+   - **Print**: open a clean preview, then click **Print now**. You can also save the preview as a printable HTML file.
+
+Exports use the current search, filters and sorting on the Devices, Traffic, Data Explorer and other sortable views. CSV and JSON include every field. For wide lists, PDF and print show a readable selection of columns; tick **Include every field in PDF and print** to include the rest.
+
+File names include the report name, date and time, for example **FlowScope-devices-2027-01-02_09-30-00.pdf**. In a web browser, the files download normally. In the FlowScope desktop window, they are saved automatically in your **Downloads** folder, and FlowScope tells you where. If you save two files with the same name in the desktop app, FlowScope keeps both.
+
+You can also press **Ctrl+P** (or **Command+P** on a Mac) to preview the current page. Exporting and creating these files does not need the internet. The separate TriKey Vault uses its own export controls. Exported files can contain information about your network, so check them before sharing.
+
 ## Use the Networks tab
 
-The first time you open FlowScope, it asks **"Which networks should FlowScope scan?"** Nothing is scanned until you save your choice.
+Every network this computer is connected to is on by default. You do not have to tick anything to use the network tools.
 
-1. Tick the connections you want to scan:
-   - **Local:** your Ethernet or Wi-Fi network. These are ticked to start with.
-   - **VPN:** connected VPN networks, such as WireGuard or OpenVPN. These are off until you tick them.
-   - **Tailscale:** the devices in your own Tailscale network, with their names when available. These are off until you tick them.
-2. Press **Save selection**.
+1. The connections FlowScope can use are listed, all ticked to start with:
+   - **Local:** your Ethernet or Wi-Fi network.
+   - **VPN:** connected VPN networks, such as WireGuard or OpenVPN.
+   - **Tailscale:** the devices in your own Tailscale network, with their names when available.
+   Untick any network you want to leave out.
+2. Press **Save selection** only if you changed the ticks.
 3. Click **Scan selected networks** to look for devices, or **Scan + light port check** to also check common ports.
 
 Open the **Networks** tab in the main menu at any time to change your selection. FlowScope remembers your choice and automatically scans the selected networks every 10 minutes. Each result says which network and connection the device was found on.
 
 ## Device network tools
 
-Any device FlowScope finds on a Local, VPN or Tailscale connection you ticked can be checked with the real programs installed on your computer. FlowScope shows their actual output as it arrives.
+Any device FlowScope finds on a Local, VPN or Tailscale connection can be checked with the real programs installed on your computer. FlowScope shows their actual output as it arrives.
 
 Open the tools from the **Device network tools** panel in **Toolkit**, or press **Tools** next to a device (or right-click it) in **Networks**, **Devices** or **Device Map**.
 
@@ -115,23 +123,12 @@ Open the tools from the **Device network tools** panel in **Toolkit**, or press 
 
 ## Only your own connected networks
 
-**FlowScope only works on networks this computer is connected to and that you ticked, plus this computer itself. It never scans the internet.** Every tool uses the same list of allowed networks. Public internet addresses, and names that point outside your ticked networks, are refused, and the address is checked again right before each tool runs. Internet lookups, such as whois and threat-feed downloads, are turned off.
+**FlowScope only works on networks this computer is connected to, plus this computer itself. It never scans the internet.** Networks you untick in the Networks tab are left out. Every tool uses the same list of allowed networks. Public internet addresses, and names that point outside your own networks, are refused, and the address is checked again right before each tool runs. Internet lookups, such as whois and threat-feed downloads, are turned off.
 
 - A single sweep covers at most 1,024 addresses on a network; larger networks are limited automatically.
 - Tailscale discovery checks only known devices in your tailnet.
 - Only scan networks that you own or have permission to check.
 - The app's server listens only on your own computer (127.0.0.1), so other devices can't open it.
-
-## Use FlowScope on a phone or tablet
-
-FlowScope's layout adjusts automatically to smaller screens. Tap **Menu** at the top to switch between pages. On the Device Map, pinch to zoom, drag to move around, tap a device to see its details, or press and hold a device for more actions.
-
-If you have an HTTPS address for your FlowScope server, you can add it to your Home Screen:
-
-- **iPhone or iPad:** open that address in Safari, tap **Share**, then **Add to Home Screen**, then **Add**.
-- **Android:** open that address in Chrome and tap **Install FlowScope**, or open the Chrome menu and choose **Add to Home screen** or **Install app**.
-
-The default installation still listens only on the computer where FlowScope is installed. Installing FlowScope does not open it to other devices or change your firewall. Only the app's interface files are saved for offline use; live network data always comes from your FlowScope server.
 
 ## Update
 
@@ -160,6 +157,31 @@ Your saved history and settings are kept in case you install FlowScope again.
 - **FlowScope says it can't reach its server:** another program may be using port 8451. Close that program and try again.
 - **Need more details:** on Linux the log is in **~/.local/share/flowscope-app/run/server.log**; on Windows it is in **%LOCALAPPDATA%\FlowScope\run\server.log**.
 
-## License
+## Use FlowScope on a phone or tablet
 
-See [LICENSE](LICENSE).
+FlowScope's layout adjusts automatically to smaller screens. Tap **Menu** at the top to switch between pages. On the Device Map, pinch to zoom, drag to move around, tap a device to see its details, or press and hold a device for more actions.
+
+If you have an HTTPS address for your FlowScope server, you can add it to your Home Screen:
+
+- **iPhone or iPad:** open that address in Safari, tap **Share**, then **Add to Home Screen**, then **Add**.
+- **Android:** open that address in Chrome and tap **Install FlowScope**, or open the Chrome menu and choose **Add to Home screen** or **Install app**.
+
+The default installation still listens only on the computer where FlowScope is installed. Installing FlowScope does not open it to other devices or change your firewall. Only the app's interface files are saved for offline use; live network data always comes from your FlowScope server.
+
+## What's new in 2.2.0
+
+- Added **Export / Print** to every output page, with CSV, PDF, JSON and a printable view.
+- Exports work offline and save directly to the Downloads folder when using the desktop app.
+- Includes the full-screen and mobile layouts from earlier versions.
+
+## What's new in 2.1.2
+
+- Every tab now uses the full width of the screen. Wide screens show related panels side by side.
+- The layout adapts to phones and tablets, with a compact menu, larger touch controls, and pinch, pan and tap controls on the Device Map.
+- FlowScope can be added to the Home Screen on iPhone, iPad and Android when opened through HTTPS (or on the computer itself through localhost).
+
+## What's new in 2.1.1
+
+- The Device Map now fills the full width of the window. Device details open as a panel on top of the map that you can hide and show again.
+- Fixed a problem that stopped part of the Routers page (the port-mapping form) from loading.
+- FlowScope still runs only on your own computer and does not send reports anywhere.
